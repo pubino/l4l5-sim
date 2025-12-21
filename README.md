@@ -112,7 +112,3 @@ The simulation displays a stability criterion based on the masses. For three bod
 ## History
 
 This simulator was originally written as a Java Applet for web browsers. It has been updated to run as a standalone desktop application.
-
-## License
-
-Educational/Research use.
