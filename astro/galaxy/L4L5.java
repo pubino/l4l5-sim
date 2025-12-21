@@ -2,7 +2,6 @@ package astro.galaxy;
 
 import java.awt.*;
 import java.awt.event.*;
-import java.applet.*;
 // import java.awt.image.*;
 // import java.util.*;
 // import java.io.*;
@@ -12,7 +11,7 @@ import javax.swing.*;
 
 import myutil.*;
 
-public class L4L5 extends JApplet implements ActionListener, WindowListener,
+public class L4L5 extends JPanel implements SimApp, ActionListener, WindowListener,
 						ItemListener
 {	
 	JTextField DT;
@@ -153,12 +152,16 @@ public class L4L5 extends JApplet implements ActionListener, WindowListener,
 	    cc.setSize(500,500);
 	    cc.setVisible(true);
 
-	    Container c = getContentPane();
+	    Container c = this;
 	    c.setLayout(new BoxLayout(c, BoxLayout.Y_AXIS));
 	    c.add(cc);
 	    c.add(cp);
 	    c.add(tp);
 	    c.add(bp);
+	}
+
+	public void start() {
+		// No-op for this simulation
 	}
 
 	public void itemStateChanged(ItemEvent e) {
