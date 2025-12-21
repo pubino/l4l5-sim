@@ -1,6 +1,6 @@
 # Lagrange L4/L5 Simulator
 
-A Java-based N-body gravitational simulator by Prof. Robert Vanderbei (Princeton University) for studying Trojan asteroid dynamics at Lagrange points L4 and L5. This simulation demonstrates how small bodies can remain stable in 60-degree leading and trailing positions relative to a planet.
+A Java-based N-body gravitational simulator by Professor Robert Vanderbei, Princeton University, for studying Trojan asteroid dynamics at Lagrange points L4 and L5. This simulation demonstrates how small bodies can remain stable in 60-degree leading and trailing positions relative to a planet.
 
 ## Overview
 
