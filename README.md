@@ -1,5 +1,15 @@
 # Lagrange L4/L5 Simulator
 
+[Run in your browser](https://pubino.github.io/l4l5-sim/).
+
+The Python model preserves the original leading equilateral start, softened leapfrog update,
+and 100 samples per reference path. **Step** runs one time step. **Warp** sets the steps per
+displayed frame. The velocity kicks use a fixed Java-compatible seed so resets repeat the same
+run. Use **Initial velocities** to inspect the desktop app's original-state view.
+
+The browser accepts masses from 0 to 1 billion Earth masses, eccentricities from 0 up to but
+below 1, steps from 0.0000001 to 0.1 years, and up to 2,000 steps per frame.
+
 Part of [Prof. Robert Vanderbei's Java Applications](https://pubino.github.io/vanderbei-apps#l4l5-sim).
 
 A Java-based N-body gravitational simulator by Professor Robert Vanderbei, Princeton University, for studying Trojan asteroid dynamics at Lagrange points L4 and L5. This simulation demonstrates how small bodies can remain stable in 60-degree leading and trailing positions relative to a planet.
@@ -11,7 +21,7 @@ This simulation models:
 - Lagrange point L4/L5 equilibrium configurations
 - The effect of orbital eccentricity on stability
 - Trojan asteroid horseshoe and tadpole orbits
-- Multiple numerical integrators (Midpoint/Leapfrog, Hermite)
+- Midpoint (Leapfrog) integration
 
 ## Running the Application
 
@@ -49,7 +59,7 @@ open dist/L4L5Simulator.app
 4. Use **Pause/Play** to control the simulation
 5. Use **+/-** buttons to zoom in/out
 6. Toggle **Show/Hide Trails** to see orbital paths
-7. Use **Orig/Current** to toggle between original and current positions
+7. Use **Orig/Current** to toggle between the initial velocities and current positions
 
 ## Development
 
@@ -98,7 +108,7 @@ Jupiter has thousands of Trojan asteroids at its L4 and L5 points. These asteroi
 
 ### Stability Criterion
 
-The simulation displays a stability criterion based on the masses. For three bodies in an equilateral triangle configuration, stability depends on the mass ratios:
+The Java application prints a stability expression based on the masses. For three bodies in an equilateral triangle configuration, stability depends on the mass ratios:
 
 ```
 32*m2*(m0+m1) + 27*(m0-m1)^2 - 23*(m0+m1)^2 >= 0
@@ -107,10 +117,28 @@ The simulation displays a stability criterion based on the masses. For three bod
 ### Physics Features
 
 - **Midpoint (Leapfrog)**: Symplectic integrator for energy conservation
-- **Hermite**: Higher-order predictor-corrector method
 - **Random walk perturbations**: Optional small velocity perturbations to test stability
 - **Rotating reference frame**: View centered on any body
 
 ## History
 
 This simulator was originally written as a Java Applet for web browsers. It has been updated to run as a standalone desktop application.
+
+## Browser development
+
+Preview the static page locally using Docker or Python 3.13 with uv.
+
+```sh
+docker-compose up --build preview
+# Or build and serve directly
+uv sync --locked
+uv run python scripts/build_site.py
+uv run python -m http.server 8000 --bind 127.0.0.1 --directory build/site
+```
+
+Run the Java parity tests, Chromium tests, and lint and type checks used in CI.
+
+```sh
+docker-compose run --build --rm -T js-check
+docker-compose run --build --rm -T test
+```
